@@ -13,3 +13,7 @@ extensions/zed/target/
 .DS_Store
 CLAUDE.md
 *.wasm
+
+# Local Netz knowledge
+.netz/
+.netz.json
