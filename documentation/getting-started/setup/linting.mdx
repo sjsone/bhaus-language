@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: Check a .bhaus file for problems with bhaus-util lint.
+description: Check .bhaus files or a whole project with bhaus-util lint.
 ---
 
 # Linting
@@ -15,8 +15,21 @@ bhaus-util lint user.bhaus
 ok
 ```
 
-A clean file just prints `ok`. 
-`lint` also loads any files pulled in with `INCLUDE` so cross-file references resolve, but it only reports diagnostics for the file you named.
+> [!NOTE]
+> `lint` also loads any files pulled in with `INCLUDE` so cross-file references resolve, but it only reports diagnostics for the file you named.
+
+## Checking a whole project
+
+Run `lint` without paths to check every `.bhaus` file under the current directory or select directories and files explicitly:
+
+```bash
+bhaus-util lint
+bhaus-util lint ./design
+bhaus-util lint domain/ services/
+bhaus-util lint domain/user.bhaus domain/account.bhaus
+bhaus-util lint --format json ./design
+```
+
 
 ## Seeing it catch something
 
