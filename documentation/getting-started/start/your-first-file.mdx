@@ -3,4 +3,167 @@ sidebar_position: 1
 description: Write a minimal .bhaus design file and understand its parts.
 ---
 
-> Write a minimal .bhaus design file and understand its parts
+# Your first design
+
+Create your first BHaus design file.
+This page helps you write a minimal .bhaus file.
+It explains each part of the syntax.
+
+## Create the file
+
+Create a new file named `user.bhaus` in your project.
+
+On Unix-like systems use this command
+
+```bash
+ touch user.bhaus
+```
+
+You can also open it in your editor
+
+```bash
+ code user.bhaus
+```
+
+## Version declaration
+
+Every BHaus file must start with a [`VERSION`](/docs/design/document-structure#version) declaration.
+This declares the language version for the file.
+Put it on the first line.
+
+```bhaus
+VERSION 0.1
+```
+
+Use the `major.minor` format. The current supported version is `0.1`.
+
+## Declaring a struct
+
+A [struct](/docs/design/structs) defines a data container. It holds named properties with types.
+
+Add a `User` struct with basic properties.
+
+```bhaus
+VERSION 0.1
+
+STRUCT Domain/Entity/User:
+    PUBLIC id: Integer
+    PUBLIC name: String
+    PUBLIC email: String
+```
+
+This example contains these parts
+
+- [`STRUCT`](/docs/design/structs) is the keyword that starts a struct declaration
+- `Domain/Entity/User` is the [contextual name](/docs/design/document-structure#contextual-names-) for the struct
+- The `/` character separates namespace segments like directory paths
+- This organizes your types in a hierarchy
+- [`PUBLIC`](/docs/design/structs#members-and-visibility) is the visibility keyword
+- Every member must start with [`PUBLIC`](/docs/design/structs#members-and-visibility), [`PRIVATE`](/docs/design/structs#members-and-visibility) or [`PROTECTED`](/docs/design/structs#members-and-visibility)
+- `id: Integer` is a property named `id` with type [`Integer`](/docs/design/simple-types#the-built-in-types)
+- `name: String` is a property named `name` with type [`String`](/docs/design/simple-types#the-built-in-types)
+- `email: String` is a property named `email` with type `String`
+
+### Type names
+
+BHaus includes these built-in [simple types](/docs/design/simple-types)
+
+| Type | Description |
+| --- | --- |
+| [`Character`](/docs/design/simple-types#the-built-in-types) (`Char`) | One character |
+| [`String`](/docs/design/simple-types#the-built-in-types) | Many characters |
+| [`Integer`](/docs/design/simple-types#the-built-in-types) (`Int`) | A whole number with sign |
+| [`UnsignedInteger`](/docs/design/simple-types#the-built-in-types) (`UInt`) | A whole number without sign |
+| [`Float`](/docs/design/simple-types#the-built-in-types) | A decimal number with sign |
+| [`UnsignedFloat`](/docs/design/simple-types#the-built-in-types) (`UFloat`) | A decimal number without sign |
+| [`Boolean`](/docs/design/simple-types#the-built-in-types) (`Bool`) | true or false |
+| [`Bits<N>`](/docs/design/simple-types#bits) | Fixed width bits |
+
+### Optional types
+
+Put [`?`](/docs/design/composite-types#optionals) before a type to make it optional.
+
+```bhaus
+STRUCT Domain/Entity/User:
+    PUBLIC id: Integer
+    PUBLIC name: String
+    PUBLIC email: String
+    PUBLIC nickname: ?String
+```
+
+The `nickname` property can be empty.
+
+### Array types
+
+Use [`Array[Type]`](/docs/design/composite-types#arrays) for a list of items.
+
+```bhaus
+STRUCT Domain/Entity/User:
+    PUBLIC id: Integer
+    PUBLIC name: String
+    PUBLIC email: String
+    PUBLIC roles: Array[String]
+```
+
+## Declaring a protocol
+
+A [protocol](/docs/design/protocols) defines a contract. It lists required methods that other types must implement.
+
+Add a repository protocol. It defines operations for persisting users.
+
+```bhaus
+VERSION 0.1
+
+STRUCT Domain/Entity/User:
+    PUBLIC id: Integer
+    PUBLIC name: String
+    PUBLIC email: String
+
+PROTOCOL Domain/Repository:
+    PUBLIC findById(Integer): ?Domain/Entity/User
+    PUBLIC save(Domain/Entity/User): Boolean
+```
+
+This example contains these parts
+
+- [`PROTOCOL`](/docs/design/protocols) is the keyword that starts a protocol declaration
+- `Domain/Repository` is the contextual name
+- `findById(Integer): ?Domain/Entity/User` is a [method](/docs/design/functions#functions-inside-types)
+- It accepts an `Integer` parameter
+- It returns an optional `Domain/Entity/User`
+- `save(Domain/Entity/User): Boolean` is a method
+- It accepts a `Domain/Entity/User` parameter
+- It returns a [`Boolean`](/docs/design/simple-types#the-built-in-types)
+
+Use these [naming rules](/docs/design/document-structure#identifiers-names--paths)
+
+- Start method names with a lowercase letter
+- Start type names with an uppercase letter
+- Specify [parameters](/docs/design/functions#parameters) by type only. Example: `Integer`
+- You can use named parameters. Example: `name: String`
+
+## Putting it all together
+
+This is a complete first file.
+
+```bhaus
+VERSION 0.1
+
+STRUCT Domain/Entity/User:
+    PUBLIC id: Integer
+    PUBLIC name: String
+    PUBLIC email: String
+    PUBLIC roles: Array[String]
+
+PROTOCOL Domain/Repository:
+    PUBLIC findById(Integer): ?Domain/Entity/User
+    PUBLIC save(Domain/Entity/User): Boolean
+```
+
+## Next steps
+
+You now have your first design file.
+
+- [Lint the file](../setup/linting.mdx) to verify syntax
+- Learn about [classes](/docs/design/classes)
+- Read the full [language specification](/specification)
