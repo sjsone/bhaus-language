@@ -98,4 +98,17 @@
     --ifm-navbar-background-color: var(--color-bhaus-theme-studio-black);
     --ifm-hero-background-color: var(--color-bhaus-theme-studio-black);
     --ifm-background-color: var(--color-bhaus-theme-studio-black);
+
+
+
+}
+
+details.alert{
+    border-width: 0.1rem;
+    --ifm-alert-border-color: var(--theme-structural-line-color);
+    --ifm-alert-background-color: white;
+
+    summary {
+
+    }
 }
