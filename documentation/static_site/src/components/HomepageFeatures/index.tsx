@@ -26,7 +26,6 @@ const FeatureList: FeatureItem[] = [
     description: (
       <>
         The type system draws from familiar languages like TypeScript, Go, PHP and Swift. <br />
-        Meant to it feel natural wherever you are coming from.
       </>
     ),
   },
@@ -40,7 +39,7 @@ const FeatureList: FeatureItem[] = [
     icon: "⚙",
     description: (
       <>
-        The <a target="_blank" href="https://github.com/sjsone/bhaus-util"><code>bhaus-util</code></a> command line tool gives you a linter, language server, scaffolding generator and more to keep you productive.
+        <a href="https://github.com/sjsone/bhaus-util"><code>bhaus-util</code></a> checks whole projects, imports Go, PHP and Swift, and scaffolds Go, PHP, Swift and TypeScript. Edit intents through the CLI or connect an agent through MCP.
       </>
     ),
   },
