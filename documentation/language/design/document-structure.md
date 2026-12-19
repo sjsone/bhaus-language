@@ -83,7 +83,7 @@ letters, digits and underscores, never starting with a digit.
 
 `2nd` is not.
 
-### Contextual names `/`
+### Contextual names (slash paths)
 
 A **contextual name** is either a single identifier or several identifiers joined by
 slashes into a **path**:
@@ -95,7 +95,7 @@ Domain/Entity/User
 
 Paths namespace your declarations without any import machinery. The slashes group
 related types the way folders group files. Every segment must be a valid identifier.
-Contextual names are used for struct, protocol and class names, for
+Contextual names are used for struct, protocol, class and enum names, for
 `EXTENDS`/`IMPLEMENTS` targets, for function names and for any reference to a
 user-defined type.
 
@@ -116,10 +116,12 @@ the two apart: slashes name types, dots name architecture elements.
 Two conventions run through the language. They are recommendations and tools report
 them as warnings rather than errors:
 
-- A **type** name (struct, protocol, class) should start with an **upper-case**
+- A **type** name (struct, protocol, class, enum) should start with an **upper-case**
   letter: `User`, `Repository`.
 - A **function** or **method** name should start with a **lower-case** letter:
   `findById`, `area`.
+
+Enum case names should also start lowercase, such as `pending` or `confirmed`.
 
 Following them keeps types and functions visually distinct, which matters in a
 language where both appear side by side.
