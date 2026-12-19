@@ -6,10 +6,11 @@ description: The fixed, built-in types of BHaus, including String, Integer, Bool
 
 # Simple types
 
-A simple type is a single value. BHaus provides a small, fixed set of them. You
-cannot define new simple types, only compose the existing ones. Any name that is not
-one of these built-ins (and not an [array](./composite-types.md#arrays) or
-[`Bits`](#bits)) refers to a type you declared.
+A simple type is a single value. BHaus provides a small, fixed set of them. 
+Any name that is not one of these built-ins (and not a type operator such as [Array or Iterable](./composite-types.md) or [`Bits`](#bits)) refers to a type you declared.
+
+> [!IMPORTANT]
+> You cannot define new simple types!
 
 ## The built-in types
 
