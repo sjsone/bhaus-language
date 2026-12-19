@@ -48,28 +48,28 @@ Here `INCLUDE *` pulls in every sibling `.bhaus` file, so `Base/Entity` (declare
 reference stays unresolved and the linter reports it.
 
 > [!NOTE]
-> `INCLUDE` controls visibility rather than performing text substitution. It does not
-> paste one file into another; it makes the included declarations resolvable. Each
-> file keeps its own `VERSION`.
+> `INCLUDE` controls visibility rather than performing text substitution. 
+> It does not "paste one file into another". It just makes the included declarations resolvable. 
+> Each file keeps its own `VERSION`.
 
 ## EXTERN
 
-Not every type you reference is one you can or want to define here. A type might live
-in a framework, a third-party library or a part of the system that falls outside
-this document. `EXTERN` declares that such a type exists elsewhere:
+Not every type you reference is one you can or want to define here. 
+A type might live in a framework, a third-party library or a part of the system that falls outside this document. 
+
+`EXTERN` declares that such a type exists elsewhere:
 
 ```bhaus
 EXTERN glsp/Context
 EXTERN protocol/DefinitionParams
 ```
 
-An `EXTERN` takes a [contextual name](./document-structure.md#contextual-names-slash-paths)
-and defines nothing. It states that the type is real. Once declared, you can
-reference it anywhere a type is expected and the reference resolves rather than
-dangling.
+An `EXTERN` takes a [contextual name](./document-structure.md#contextual-names-slash-paths) and defines nothing. 
+It states that the type is real. 
+Once declared, you can reference it anywhere a type is expected and the reference resolves rather than dangling.
 
 ```bhaus
-VERSION 0.2
+VERSION 0.4
 
 EXTERN glsp/Context
 EXTERN protocol/CompletionParams
