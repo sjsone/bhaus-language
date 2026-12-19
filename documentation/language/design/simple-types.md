@@ -13,24 +13,18 @@ one of these built-ins (and not an [array](./composite-types.md#arrays) or
 
 ## The built-in types
 
-| Type              | Alias    | Describes                                         |
-| ----------------- | -------- | ------------------------------------------------- |
-| `Character`       | `Char`   | A single character of an alphabet.                |
-| `String`          | none     | A sequence of characters.                         |
-| `Integer`         | `Int`    | A signed whole number.                            |
-| `UnsignedInteger` | `UInt`   | A non-negative whole number.                      |
-| `Float`           | none     | A signed floating-point number.                   |
-| `UnsignedFloat`   | `UFloat` | A non-negative floating-point number.             |
-| `Boolean`         | `Bool`   | A two-state value, true or false.                 |
-| `Unknown`         | none     | A value whose type is deliberately left unstated. |
+| Type              | Describes                                         |
+| ----------------- | ------------------------------------------------- |
+| `Character`       | A single character of an alphabet.                |
+| `String`          | A sequence of characters.                         |
+| `Integer`         | A signed whole number.                            |
+| `UnsignedInteger` | A non-negative whole number.                      |
+| `Float`           | A signed floating-point number.                   |
+| `UnsignedFloat`   | A non-negative floating-point number.             |
+| `Boolean`         | A two-state value, true or false.                 |
+| `Unknown`         | A value whose type is deliberately left unstated. |
 
-> [!WARNING]
-> The concept of type aliases is not 100% set.  
-> They may be removed. So try not to use them.
-
-The spellings are exact and the set is closed. The parser recognises `Integer` and
-`Int` for a signed integer and nothing else. Where a type has an alias, the two are
-interchangeable. Pick whichever reads better and use it consistently.
+The spellings are exact and the set is closed. 
 
 ```bhaus
 STRUCT Account:

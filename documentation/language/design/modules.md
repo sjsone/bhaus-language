@@ -15,7 +15,7 @@ Two document-level keywords cover this. `INCLUDE` pulls in other `.bhaus` files 
 `INCLUDE` composes a design out of several files. It takes a glob pattern:
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 INCLUDE types/*.bhaus
 ```
 
@@ -28,14 +28,14 @@ The effect: every declaration in an included file becomes visible to the includi
 file. A reference in one file can then resolve to a definition in another.
 
 ```bhaus title="base.bhaus"
-VERSION 0.1
+VERSION 0.4
 
 PROTOCOL Base/Entity:
     PUBLIC getIdentifier(): UUID
 ```
 
 ```bhaus title="model.bhaus"
-VERSION 0.1
+VERSION 0.4
 
 INCLUDE *
 

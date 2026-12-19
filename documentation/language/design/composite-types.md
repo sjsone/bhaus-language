@@ -26,6 +26,19 @@ PUBLIC grid: Array[Array[Integer]]
 PUBLIC teams: Array[Domain/Entity/User]
 ```
 
+## Iterables
+
+Use `Iterable[T]` when a caller only needs to traverse elements. 
+Unlike `Array[T]`, this does not require stored elements, indexed access, a known length or repeatable traversal. 
+An iterable may be lazy or single-pass.
+
+```bhaus
+FUNCTION process(users: Iterable[Domain/User])
+    > process each user
+```
+
+The element type can be another collection, such as `Iterable[Array[String]]`. `?Iterable[String]` makes the iterable itself optional.
+
 ## Optionals
 
 A leading `?` marks a type as optional. The value may be empty, meaning not yet
@@ -76,6 +89,7 @@ where a type is expected refers to a type you declared elsewhere:
 - [`STRUCT`](./structs.md)
 - [`CLASS`](./classes.md)
 - [`PROTOCOL`](./protocols.md)
+- [`ENUM`](./enums.md)
 - [`EXTERN`](./modules.md#extern)
 
 No special syntax marks a user type.     

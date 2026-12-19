@@ -13,7 +13,7 @@ BHaus is primarily used to describe a design and not behaviour.
 A `.bhaus` file declares the shape of a system: its types, its contracts and its structure.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 
 STRUCT Domain/Entity/User:
     PUBLIC id: Integer

@@ -1,0 +1,12 @@
+VERSION 0.4
+
+ENUM Domain/OrderStatus:
+    CASE pending
+    CASE confirmed
+    CASE cancelled
+
+STRUCT Domain/Order:
+    PUBLIC id: Integer
+    PUBLIC status: Domain/OrderStatus
+    PUBLIC previousStatus: ?Domain/OrderStatus
+    PUBLIC thisShouldBeAnError: Domain/OrderStatus/pending

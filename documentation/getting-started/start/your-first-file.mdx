@@ -32,10 +32,10 @@ This declares the language version for the file.
 Put it on the first line.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 ```
 
-Use the `major.minor` format. The current supported version is `0.1`.
+Use the `major.minor` format. The current supported version is `0.4`.
 
 ## Declaring a struct
 
@@ -44,7 +44,7 @@ A [struct](/docs/design/structs) defines a data container. It holds named proper
 Add a `User` struct with basic properties.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 
 STRUCT Domain/Entity/User:
     PUBLIC id: Integer
@@ -70,13 +70,13 @@ BHaus includes these built-in [simple types](/docs/design/simple-types)
 
 | Type | Description |
 | --- | --- |
-| [`Character`](/docs/design/simple-types#the-built-in-types) (`Char`) | One character |
+| [`Character`](/docs/design/simple-types#the-built-in-types) | One character |
 | [`String`](/docs/design/simple-types#the-built-in-types) | Many characters |
-| [`Integer`](/docs/design/simple-types#the-built-in-types) (`Int`) | A whole number with sign |
-| [`UnsignedInteger`](/docs/design/simple-types#the-built-in-types) (`UInt`) | A whole number without sign |
+| [`Integer`](/docs/design/simple-types#the-built-in-types) | A whole number with sign |
+| [`UnsignedInteger`](/docs/design/simple-types#the-built-in-types) | A whole number without sign |
 | [`Float`](/docs/design/simple-types#the-built-in-types) | A decimal number with sign |
-| [`UnsignedFloat`](/docs/design/simple-types#the-built-in-types) (`UFloat`) | A decimal number without sign |
-| [`Boolean`](/docs/design/simple-types#the-built-in-types) (`Bool`) | true or false |
+| [`UnsignedFloat`](/docs/design/simple-types#the-built-in-types) | A decimal number without sign |
+| [`Boolean`](/docs/design/simple-types#the-built-in-types) | true or false |
 | [`Bits<N>`](/docs/design/simple-types#bits) | Fixed width bits |
 
 ### Optional types
@@ -105,6 +105,8 @@ STRUCT Domain/Entity/User:
     PUBLIC roles: Array[String]
 ```
 
+For traversal without requiring a stored array, use [`Iterable[Type]`](/docs/design/composite-types#iterables).
+
 ## Declaring a protocol
 
 A [protocol](/docs/design/protocols) defines a contract. It lists required methods that other types must implement.
@@ -112,7 +114,7 @@ A [protocol](/docs/design/protocols) defines a contract. It lists required metho
 Add a repository protocol. It defines operations for persisting users.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 
 STRUCT Domain/Entity/User:
     PUBLIC id: Integer
@@ -147,7 +149,7 @@ Use these [naming rules](/docs/design/document-structure#identifiers-names--path
 This is a complete first file.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 
 STRUCT Domain/Entity/User:
     PUBLIC id: Integer

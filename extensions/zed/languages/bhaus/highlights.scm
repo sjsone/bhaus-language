@@ -24,8 +24,9 @@
   "STRUCT"
   "CLASS"
   "INCLUDE"
+  "ENUM"
+  "CASE"
   "FUNCTION"
-  "FUNC"
   "SYSTEM"
   "CONTAINER"
   "COMPONENT"
@@ -57,6 +58,7 @@
 
 ; Array type
 (array_type) @type
+(iterable_type) @type
 
 ; Bits<N> type
 (bits_type) @type
@@ -97,3 +99,6 @@
 "]" @punctuation.bracket
 "(" @punctuation.bracket
 ")" @punctuation.bracket
+
+(enum_declaration (contextual_name) @type)
+(enum_case (identifier) @constant)

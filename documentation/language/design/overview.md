@@ -15,7 +15,7 @@ A design file is a sequence of statements. The first is always the
 order.
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 
 STRUCT Point:
     PUBLIC x: Integer
@@ -41,7 +41,7 @@ The design pages build up in the order you would write a file:
 - **[Simple types](./simple-types.md)**: the fixed, built-in types like `String`,
   `Integer` and `Bits<N>`.
 - **[Composite types](./composite-types.md)**: building richer types with arrays
-  (`Array[T]`), optionals (`?T`) and unions (`A | B`).
+  (`Array[T]`), iterables (`Iterable[T]`), optionals (`?T`) and unions (`A | B`).
 - **[Functions](./functions.md)**: `FUNCTION` declarations, their parameters and the
   functional intents that describe what a body should do.
 - **[Structs](./structs.md)**: records of named properties.
@@ -49,11 +49,9 @@ The design pages build up in the order you would write a file:
   implementing them.
 - **[Classes](./classes.md)**: object types with inheritance, protocol conformance
   and overrides.
+- **[Enums](./enums.md)**: closed sets of named alternatives declared with `ENUM` and `CASE`.
 
 ## Specification
 
-These pages favour clarity over completeness. Where a rule matters but is fiddly,
-such as the exact grammar of a union, the page states the useful version and links to
-the [Specification](/specification) for the full rule. When you need to know
-precisely what a conforming document may and may not do, the spec is the source of
-truth.
+These pages favour clarity over completeness. 
+Where a rule matters but is hard to describe in a few words it will link to the [Specification](/specification).

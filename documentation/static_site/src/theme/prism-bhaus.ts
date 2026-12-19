@@ -19,11 +19,16 @@ export const bhaus_language: Grammar = {
         alias: "string",
         greedy: true,
     },
+    "enum-case": {
+        pattern: /(^[ \t]*CASE[ \t]+)[a-zA-Z_][a-zA-Z0-9_]*/m,
+        lookbehind: true,
+        alias: "constant",
+    },
     // §9.1 keyword summary: document, functional, structural, visibility and C4 keywords.
     keyword:
-        /\b(?:VERSION|INCLUDE|EXTERN|FUNCTION|FUNC|PROTOCOL|STRUCT|CLASS|EXTENDS|IMPLEMENTS|OVERRIDE|PUBLIC|PRIVATE|PROTECTED|SYSTEM|CONTAINER|COMPONENT|CONNECTION)\b/,
+        /\b(?:VERSION|INCLUDE|EXTERN|FUNCTION|ENUM|CASE|PROTOCOL|STRUCT|CLASS|EXTENDS|IMPLEMENTS|OVERRIDE|PUBLIC|PRIVATE|PROTECTED|SYSTEM|CONTAINER|COMPONENT|CONNECTION)\b/,
     // §4.1 simple types (fixed closed set) plus the Array/Bits type operators.
-    builtin: /\b(?:Character|Char|String|Integer|Int|UnsignedInteger|UInt|Float|UnsignedFloat|UFloat|Boolean|Bool|any|Array|Bits)\b/,
+    builtin: /\b(?:Character|String|Integer|UnsignedInteger|Float|UnsignedFloat|Boolean|any|Array|Iterable|Bits)\b/,
 
     // §5.1/§6.2: a function or method name, recognized by the following `(`.
     function: /\b[a-zA-Z_]\w*(?=\s*\()/,

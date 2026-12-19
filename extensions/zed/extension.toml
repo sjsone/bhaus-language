@@ -8,7 +8,7 @@ repository = "https://github.com/bhaus/bhaus"
 
 [grammars.bhaus]
 repository = "file:///Users/simon/devel/bhaus_project/bhaus-tree-sitter"
-rev = "593da534ec7c2e99d3038333c5b54332f6f71896"
+rev = "6877908ce5e2208c8e6f09ab6f4c76ac08224f74"
 
 [language_servers.bhaus-ls]
 name = "BHaus Language Server"

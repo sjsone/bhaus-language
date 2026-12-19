@@ -6,8 +6,10 @@ description: The normative BHaus language specification. It covers syntax, the t
 
 # BHaus Specification
 
-**Version:** 0.3  
-**Last Updated:** 2026-08-16  
+**Version:** 0.4
+
+**Last Updated:** 2026-12-11
+
 **Status:** RFC Draft  
 **Scope:** Language specification for architectural design documents
 
@@ -84,7 +86,7 @@ A BHaus document is built from:
 - **Names**: a _contextual name_ is either a single identifier or a slash-separated **path** (`Domain/Entity/User`). See [§2.4 contextual name](#24-contextual-names-and-paths).
 - **C4 paths**: dot-separated identifier chains (`MailSystem.MTA`). Used only for [§8 C4](#8-c4-architecture-model) connection endpoints.
 - **Descriptions**: a double-quoted label on a [§8 C4](#8-c4-architecture-model) element (`"Mail Backend"`). This is the only quoted string in the language.
-- **Version designators**: matching `\d+\.\d+` (major.minor), e.g. `0.1`.
+- **Version designators**: matching `\d+\.\d+` (major.minor), e.g. `0.4`.
 - **Glob patterns**: matching `[a-zA-Z0-9_*./]+`, used by `INCLUDE`.
 
 BHaus has **no** string, number or boolean _value_ literals: it describes types, not values.
@@ -125,7 +127,7 @@ _Or_ a **path**: two or more identifiers joined by `/`.
 Every path segment MUST be a valid identifier. A segment MUST NOT be an arity or
 index suffix.
 
-Contextual names are used for: `STRUCT`/`PROTOCOL`/`CLASS` names, `EXTENDS`/`IMPLEMENTS`
+Contextual names are used for: `STRUCT`/`PROTOCOL`/`CLASS`/`ENUM` names, `EXTENDS`/`IMPLEMENTS`
 targets, function names, `EXTERN` targets and user-defined type references.
 
 For example: `Engine/DimensionalPoint/2` is not valid. `2` is not a valid identifier.
@@ -137,7 +139,7 @@ For example: `Engine/DimensionalPoint/2` is not valid. `2` is not a valid identi
 ### 3.1 Version
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 ```
 
 `VERSION` MUST be followed by a version designator that matches `\d+\.\d+` (major and minor only).  
@@ -174,16 +176,16 @@ The built-in simple types are a **fixed, closed set**.
 A built-in type MUST use one of these spellings.  
 The parser does not recognize any other spelling than:
 
-| Type              | Aliases  | Meaning                                                          |
-| ----------------- | -------- | ---------------------------------------------------------------- |
-| `Character`       | `Char`   | One character of an alphabet.                                    |
-| `String`          | none     | A sequence of characters.                                        |
-| `Integer`         | `Int`    | A signed integer; platform-native size by default.               |
-| `UnsignedInteger` | `UInt`   | An unsigned integer.                                             |
-| `Float`           | none     | A signed floating-point number; platform-native size by default. |
-| `UnsignedFloat`   | `UFloat` | An unsigned floating-point number.                               |
-| `Boolean`         | `Bool`   | A two-state value: true or false.                                |
-| `Unknown`         | none     | A value with no formally declared type.                          |
+| Type              | Meaning                                                          |
+| ----------------- | ---------------------------------------------------------------- |
+| `Character`       | One character of an alphabet.                                    |
+| `String`          | A sequence of characters.                                        |
+| `Integer`         | A signed integer; platform-native size by default.               |
+| `UnsignedInteger` | An unsigned integer.                                             |
+| `Float`           | A signed floating-point number; platform-native size by default. |
+| `UnsignedFloat`   | An unsigned floating-point number.                               |
+| `Boolean`         | A two-state value: true or false.                                |
+| `Unknown`         | A value with no formally declared type.                          |
 
 ### 4.2 Bits Type
 
@@ -224,6 +226,20 @@ An array MAY nest to any depth:
 PUBLIC grid: Array[Array[Integer]]
 ```
 
+### 4.4.1 Iterable Types
+
+`Iterable[T]` describes a source whose elements can be traversed as values of `T`.
+It does not require indexed access, a known length, stored elements or repeatable traversal.
+An iterable MAY be lazy or single-pass.
+
+```bhaus
+FUNCTION process(users: Iterable[Domain/User])
+    > process each user
+```
+
+`Iterable` MUST be followed by `[`, an element type and `]`.
+It MAY nest and combine with arrays, optionals and unions.
+
 ### 4.5 Union Types
 
 A union MUST combine exactly two operands with `|`:
@@ -232,13 +248,13 @@ A union MUST combine exactly two operands with `|`:
 PUBLIC result: Integer | String
 ```
 
-Each operand MUST be a simple type, an array type, a `Bits<N>` type or a [§2.4 contextual name](#24-contextual-names-and-paths).
+Each operand MUST be a simple type, an array type, an iterable type, a `Bits<N>` type or a [§2.4 contextual name](#24-contextual-names-and-paths).
 An operand MUST NOT be an optional type or a nested union.
 A union is always binary.
 
 ### 4.6 User Types
 
-Any [§2.4 contextual name](#24-contextual-names-and-paths) used in a type position refers to a user-defined type (a struct, class, protocol or `EXTERN`).
+Any [§2.4 contextual name](#24-contextual-names-and-paths) used in a type position refers to a user-defined type (a struct, class, protocol, enum or `EXTERN`).
 
 ---
 
@@ -250,7 +266,7 @@ Any [§2.4 contextual name](#24-contextual-names-and-paths) used in a type posit
 FUNCTION calculateTotal(values: Array[Integer]): Integer
 ```
 
-A function declaration MUST begin with `FUNCTION` or `FUNC`.  
+A function declaration MUST begin with `FUNCTION`.
 A [§2.4 contextual name](#24-contextual-names-and-paths) MUST follow the keyword.  
 A `(`, an optional parameter list and a `)` MUST follow the name.  
 A `:` and a return type MAY follow the `)`.  
@@ -352,6 +368,27 @@ A member that redeclares an inherited method MUST use the **`OVERRIDE`** keyword
 A tool cannot infer the override without it.
 
 ---
+
+### 6.6 Enums
+
+An enum defines a closed set of named cases:
+
+```bhaus
+ENUM Domain/OrderStatus:
+    CASE pending
+    CASE confirmed
+    CASE cancelled
+```
+
+An enum declaration MUST begin with `ENUM` followed by a contextual name and `:`.
+It MUST contain at least one case. Each case MUST begin with `CASE` followed by an identifier.
+Case names MUST be unique within the enum. The enum name SHOULD start uppercase. Case names SHOULD start lowercase.
+Cases are public and MUST NOT have visibility modifiers, parameters, payloads, backing values or functional intents.
+Enums MUST NOT declare properties, methods, inheritance or protocol conformance.
+Declaration order MUST NOT imply numeric values or ordering.
+Different enum types remain distinct even when their case names match.
+Tools identify cases by the contextual name followed by `/` and the case name, such as `Domain/OrderStatus/pending`. A case MUST NOT be used as a type.
+Optional enum values use the existing optional type syntax: `?Domain/OrderStatus`.
 
 ## 7. Functional Intents
 

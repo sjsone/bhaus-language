@@ -15,8 +15,12 @@ for looks and how names are formed.
 The first statement in a file must be the version:
 
 ```bhaus
-VERSION 0.1
+VERSION 0.4
 ```
+
+The current language revision is `0.4`. 
+New files and importer output use `VERSION 0.4`. 
+Lint reports other declared revisions as unsupported while parsing remains available for migration tools.
 
 `VERSION` is followed by a `major.minor` designator (two numbers with a dot between
 them). It records which revision of the language the file targets, so tools know how
