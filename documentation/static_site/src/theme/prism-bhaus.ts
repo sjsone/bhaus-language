@@ -27,8 +27,8 @@ export const bhaus_language: Grammar = {
     // §9.1 keyword summary: document, functional, structural, visibility and C4 keywords.
     keyword:
         /\b(?:VERSION|INCLUDE|EXTERN|FUNCTION|ENUM|CASE|PROTOCOL|STRUCT|CLASS|EXTENDS|IMPLEMENTS|OVERRIDE|PUBLIC|PRIVATE|PROTECTED|SYSTEM|CONTAINER|COMPONENT|CONNECTION)\b/,
-    // §4.1 simple types (fixed closed set) plus the Array/Bits type operators.
-    builtin: /\b(?:Character|String|Integer|UnsignedInteger|Float|UnsignedFloat|Boolean|any|Array|Iterable|Bits)\b/,
+    // Simple types and the Array, Iterable and Bits type operators.
+    builtin: /\b(?:Character|String|Integer|UnsignedInteger|Float|UnsignedFloat|Boolean|Unknown|Array|Iterable|Bits)\b/,
 
     // §5.1/§6.2: a function or method name, recognized by the following `(`.
     function: /\b[a-zA-Z_]\w*(?=\s*\()/,
