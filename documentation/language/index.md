@@ -28,15 +28,13 @@ PROTOCOL Domain/Repository:
 
 ## Why a design-only language
 
-Most notations for software design pull toward one of two extremes. Diagrams (boxes
-and arrows) are easy to read, but they drift out of date and cannot be checked. Real
-source code is precise and checkable, but it buries the design under implementation
-detail.
+Most notations for software design pull toward one of two extremes. 
+Diagrams (boxes and arrows) are easy to read, but they drift out of date and cannot be checked. 
+Real source code is precise and checkable, but it buries the design under implementation detail.
 
-BHaus aims for the space between. It is precise enough to lint and to feed to a code
-generator and small enough to read in one sitting. Because it describes intent
-rather than behaviour, one BHaus document can stand in front of several concrete
-implementations (Go, TypeScript, PHP, Swift) without committing to any of them.
+BHaus aims for the space in between. 
+It is precise enough to lint and to feed to a code generator and small enough to read in one sitting. 
+Because it describes intent rather than behaviour, one BHaus document can stand in front of several concrete implementations (Go, TypeScript, PHP, Swift) without committing to any of them.
 
 ## The two halves of the language
 
@@ -50,5 +48,4 @@ The language covers two concerns and this documentation follows that split.
   (`SYSTEM`, `CONTAINER`, `COMPONENT` and `CONNECTION`). Use this half to describe how
   things fit together at the level of deployable systems.
 
-Both halves can live in the same file but should not.
-A large design usually declares its types with `STRUCT`, `CLASS` and `PROTOCOL`, then sketches the deployment picture with the C4 keywords.
+Both halves can live in the same file but SHOULD NOT.
