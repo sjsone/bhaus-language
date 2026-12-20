@@ -12,7 +12,7 @@ import {
 
 import styles from "./index.module.css";
 
-const SAMPLE_SOURCE = `VERSION 0.1
+const SAMPLE_SOURCE = `VERSION 0.4
 
 CLASS Domain/User:
     PUBLIC id: Integer
@@ -31,7 +31,7 @@ class User {
 
     public function displayName(): string {
         // TODO: return email if name empty
-        throw new \Exception('not implemented');
+        throw new \\Exception('not implemented');
     }
 }`;
 
