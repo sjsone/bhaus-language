@@ -1,0 +1,120 @@
+---
+sidebar_position: 2
+description: Check .bhaus files or a whole project with bhaus-util lint.
+---
+
+# Linting
+
+Run `lint` against the file from the previous page:
+
+```bash
+bhaus-util lint user.bhaus
+```
+
+```text
+ok
+```
+
+> [!NOTE]
+> `lint` also loads any files pulled in with `INCLUDE` so cross-file references resolve, but it only reports diagnostics for the file you named.
+
+## Checking a whole project
+
+Run `lint` without paths to check every `.bhaus` file under the current directory or select directories and files explicitly:
+
+```bash
+bhaus-util lint
+bhaus-util lint ./design
+bhaus-util lint domain/ services/
+bhaus-util lint domain/user.bhaus domain/account.bhaus
+bhaus-util lint --format json ./design
+```
+
+Selected files share one reference scope, so declarations can resolve across the
+project. Repeated or overlapping inputs are checked once. Included files outside
+the selection supply reference context; their diagnostics are reported only when
+those files are selected too. Diagnostics are ordered by file and source position.
+
+Directory searches skip hidden directories, `vendor`, `node_modules` and symlinks.
+Pass a skipped file or directory explicitly to select it. An empty selection or an
+unreadable selected path exits with code `1`.
+
+## Seeing it catch something
+
+Change the struct name to lowercase and reference a type that doesn't exist
+anywhere:
+
+```bhaus title="broken.bhaus"
+VERSION 0.4
+
+STRUCT Domain/Entity/user:
+    PUBLIC id: Integer
+    PUBLIC manager: Domain/Entity/Manager
+```
+
+```bash
+bhaus-util lint broken.bhaus
+```
+
+```text
+broken.bhaus:3:8: warning: struct name "user" should start with an uppercase letter [naming]
+broken.bhaus:5:21: error: cannot resolve reference to "Domain/Entity/Manager" [unresolved-ref]
+
+1 error, 1 warning
+```
+
+`lint` exits with code `1` when it finds at least one **error**-severity
+diagnostic. Warnings alone exit with code `0`. So warnings will not fail a CI
+check on their own.
+
+## What gets checked
+
+| Rule | Catches |
+| --- | --- |
+| `syntax` | Parse errors or malformed declarations |
+| `unresolved-ref` | A type, `EXTENDS`, `IMPLEMENTS` or C4 endpoint that names nothing |
+| `duplicate-decl` | A declaration whose full name is declared more than once |
+| `naming` | Type names should be `Uppercase`; function/method names `lowercase` |
+| `structure` | `VERSION` must be present and be the first declaration |
+| `version` | A declared language revision other than `0.4` |
+| `unknown-type` | A type annotation uses the built-in `Unknown` type |
+| `intent-count` | A function or method has 5–9 intents (warning) or 10 or more (error) and may be too large |
+| `invalid-type-target` | A name resolves to something that cannot be used as a type, such as an enum case |
+| `duplicate-parameter` | Two parameters have the same name |
+| `boolean-parameter` | A callable has a single Boolean parameter; consider two named operations |
+| `ambiguous-parameters` | Repeated unnamed parameter types obscure their roles |
+| `parameter-count` | A callable has five or more parameters |
+| `invalid-inheritance`, `invalid-conformance` | An invalid `EXTENDS` or `IMPLEMENTS` target, or an inheritance cycle |
+| `protocol-conformance` | A class omits or mismatches a required protocol member |
+| `override` | An inherited method is missing `OVERRIDE`, or an override is invalid |
+| `duplicate-implements` | A class lists the same protocol more than once |
+| `redundant-union` | Both operands of a union describe the same type |
+| `bits-width` | A `Bits<N>` width is zero |
+| `intent-mood`, `duplicate-intent` | An intent uses clearly non-imperative wording or repeats another intent |
+| `duplicate-connection`, `self-connection` | A C4 connection is repeated or connects an element to itself |
+| `unmatched-include` | An INCLUDE pattern matches no files |
+
+Lint findings are useful feedback while you iterate on a design; an intermediate
+`.bhaus` file does not need to stay clean after every edit. Resolve the findings
+before scaffolding or using the design to update existing code. For an
+`intent-count` finding, move some behaviour into one or more additional functions
+or methods.
+
+Pass `--format json` for machine-readable output. Use this to connect `lint`
+to an editor or a CI step:
+
+```bash
+bhaus-util lint --format json user.bhaus
+```
+
+## In your editor
+
+Editors launch `bhaus-util ls` over stdio. The language server shares the lint
+rules with the CLI and refreshes diagnostics across open documents when shared
+declarations change. It keeps unsaved buffers authoritative, reloads affected
+INCLUDE dependencies after file notifications and releases dependencies that are
+no longer reachable. Clients supporting dynamic file watches receive a watch
+registration for `.bhaus` files.
+
+Hover, completion, definitions and document symbols support enum types and cases.
+Completion also provides an `Iterable` snippet when the client supports snippets.
