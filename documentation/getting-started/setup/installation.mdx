@@ -7,90 +7,58 @@ description: Install bhaus-util from a pre-built release or build from source.
 
 ## Pre-built binaries
 
-Download a pre-built binary from the [GitHub releases page](https://github.com/sjsone/bhaus-util/releases).
-Choose the archive for your platform (Linux, macOS, Windows) and architecture, extract it,
-and put the `bhaus-util` binary on your `PATH`.
-
-### macOS
-
-```bash
-# Apple Silicon (arm64)
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_macos_arm64.tar.gz | tar xz -C /usr/local/bin
-
-# LEGACY Intel (amd64)
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_macos_amd64.tar.gz | tar xz -C /usr/local/bin
-```
-
-### Linux
-
-```bash
-# x86_64 / amd64
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_linux_amd64.tar.gz | sudo tar xz -C /usr/local/bin
-
-# ARM64
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_linux_arm64.tar.gz | sudo tar xz -C /usr/local/bin
-```
-
-### Windows (WSL)
-
-```bash
-# x86_64 / amd64
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_v0.0.1_windows_amd64.zip -o bhaus-util.zip && unzip -o bhaus-util.zip -d /usr/local/bin && rm bhaus-util.zip
-
-# ARM64
-curl -L https://github.com/sjsone/bhaus-util/releases/latest/download/bhaus-util_v0.0.1_windows_arm64.zip -o bhaus-util.zip && unzip -o bhaus-util.zip -d /usr/local/bin && rm bhaus-util.zip
-```
+Download an archive from the [GitHub releases page](https://github.com/sjsone/bhaus-util/releases).
 
 ## From source
 
-Build the CLI from source. You will need [Go](https://go.dev) 1.27 or newer and `git`.
-
-### Clone and build
+Build the CLI with Go 1.27 or newer, `git` and a C compiler. 
+The parser uses a cgo tree-sitter binding.
 
 ```bash
 git clone https://github.com/sjsone/bhaus-util.git
 cd bhaus-util
+export GOPRIVATE=github.com/sjsone/bhaus-tree-sitter
 go build -o bin/bhaus-util ./cmd/bhaus-util
 ```
 
-This produces a single `bhaus-util` binary at `bin/bhaus-util`.
-Put it on your `PATH` or reference it with a relative path for the rest of this guide.
+The tree-sitter grammar module is private. 
+Source builds require currently authenticated Git access to `github.com/sjsone/bhaus-tree-sitter` and `GOPRIVATE=github.com/sjsone/bhaus-tree-sitter`. 
+For local grammar development, a `go.work` file can point at a sibling grammar checkout. 
+Use a pre-built release if you do not have access to the grammar repository.
 
-### Verify it works
+This produces one binary at `bin/bhaus-util`. 
+Put it on your `PATH` or use that relative path in place of `bhaus-util` throughout these guides.
+
+## Verify the installation
 
 ```bash
-./bin/bhaus-util help
+bhaus-util version
+bhaus-util help
 ```
 
-```text
-bhaus-util — tooling for the BHaus modelling language
+`version` reports the binary build version. 
+Source builds without release flags report `dev`. 
+The language revision is separate: current design files begin with `VERSION 0.4`. 
+Do not infer the language revision from the executables version.
 
-Parses .bhaus files into a typed AST. It drives everything built on top of
-that: the editor language server, linting and target-language scaffolding.
+## Commands
 
-Usage:
-  bhaus-util <command> [flags] [arguments]
+| Command | Purpose |
+| --- | --- |
+| `ls` | Run the editor language server over stdio |
+| `lint` | Check files, directories or a whole project |
+| `import` | Extract designs from Go, PHP 8 or Swift source |
+| `scaffold` | Generate source stubs for Go, PHP, Swift or TypeScript |
+| `edit intent` | Edit a function or method's intent lines |
+| `mcp` | Serve agent tools for an explicitly selected workspace |
+| `skill install` | Install the bundled `bhaus` or `bhaus-import` agent skill |
+| `version` | Print the binary build version |
+| `help` | Show command help |
 
-Commands:
-  ls          Run the language server over stdio (started by editors, not humans)
-  lint        Check a .bhaus file for problems
-  scaffold    Generate rough target-language source from .bhaus declarations
-  help        Show this message or "help <command>" for one command's details
+For flags and examples, run `bhaus-util help <command>`:
 
-Examples:
-  # See what a command expects
-  bhaus-util scaffold --help
-
-  # Generate Go from a model and print it to stdout
-  bhaus-util scaffold go domain/user.bhaus
-
-  # Generate TypeScript for every .bhaus file into a directory tree
-  bhaus-util scaffold typescript --out-dir ./gen domain/*.bhaus
-
-Scaffold languages: [go php typescript] (plus any YAML defs found in --template-dir).
-
-Run "bhaus-util <command> --help" for flags, defaults and per-command examples.
+```bash
+bhaus-util help import
+bhaus-util help scaffold
+bhaus-util help edit intent
 ```
-
-`ls` starts the language server over stdio.
-The two commands you will use directly are `lint` and `scaffold`.
